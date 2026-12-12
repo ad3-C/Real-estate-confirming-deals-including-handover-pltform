@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serenity • Secure Deal Handover Platform</title>
+<meta name="description" content="Complete real estate deal confirmation, handover, security, legal formalities, risk reversal, exit/swap policies, refund terms. 100% transparent, government-authenticated.">
+<meta name="keywords" content="real estate handover, deal confirmation, property registration, legal formalities, risk reversal, refund policy, exit options, secure transactions">
+<meta name="theme-color" content="#d4af37">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Georgia',serif;background:#0a0a0a;color:#fff;overflow-x:hidden;line-height:1.6}
+
+.hero{position:relative;min-height:100vh;background:linear-gradient(180deg,#1a2a4a 0%,#4a6fa5 30%,#c9a961 70%,#d4af37 100%);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.clouds{position:absolute;top:0;left:0;width:100%;height:100%;background-image:radial-gradient(ellipse 200px 80px at 20% 30%,rgba(255,255,255,0.3),transparent),radial-gradient(ellipse 300px 100px at 60% 20%,rgba(255,255,255,0.25),transparent);animation:cloudMove 60s linear infinite}
+@keyframes cloudMove{from{transform:translateX(0)}to{transform:translateX(-200px)}}
+.sun{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:160px;height:160px;background:radial-gradient(circle,#fff8dc 0%,#ffd700 40%,#d4af37 70%,transparent 100%);border-radius:50%;box-shadow:0 0 100px rgba(255,215,0,0.6);animation:sunGlow 4s ease-in-out infinite}
+@keyframes sunGlow{0%,100%{box-shadow:0 0 100px rgba(255,215,0,0.6)}50%{box-shadow:0 0 150px rgba(255,215,0,0.8)}}
+.hero-content{position:relative;z-index:10;text-align:center;padding:0 20px;animation:heroFade 2s ease-out}
+@keyframes heroFade{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-brand{font-size:13px;letter-spacing:10px;color:#d4af37;text-transform:uppercase;margin-bottom:20px;font-weight:300}
+.hero-title{font-size:clamp(40px,7vw,90px);font-weight:200;letter-spacing:3px;line-height:1.1;margin-bottom:25px;background:linear-gradient(180deg,#fff 0%,#f4e5b0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-subtitle{font-size:clamp(15px,2vw,20px);font-style:italic;letter-spacing:2px;opacity:0.95;max-width:800px;margin:0 auto 40px;line-height:1.7}
+.hero-badges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.hero-badge{padding:10px 20px;background:rgba(0,0,0,0.3);border:1px solid rgba(212,175,55,0.5);border-radius:25px;font-size:11px;letter-spacing:2px;color:#f4e5b0}
+.scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;letter-spacing:4px;text-transform:uppercase;animation:bounce 2s ease-in-out infinite;z-index:10}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+
+.main-nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(20px);padding:15px 40px;border-bottom:1px solid rgba(212,175,55,0.2)}
+.nav-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:10px 18px;background:transparent;color:#f4e5b0;border-radius:25px;cursor:pointer;transition:all 0.3s;font-size:0.82rem;font-weight:500;border:1px solid rgba(212,175,55,0.2);white-space:nowrap;font-family:inherit}
+.nav-tab:hover{background:rgba(212,175,55,0.1);border-color:#d4af37}
+.nav-tab.active{background:#d4af37;color:#0a0a0a;font-weight:600}
+
+.section{padding:100px 40px;position:relative}
+.section-header{text-align:center;margin-bottom:60px}
+.section-label{font-size:12px;letter-spacing:8px;color:#d4af37;text-transform:uppercase;margin-bottom:15px}
+.section-title{font-size:clamp(32px,4vw,54px);font-weight:200;letter-spacing:2px;background:linear-gradient(180deg,#fff 0%,#d4af37 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px}
+.section-subtitle{font-size:16px;font-style:italic;opacity:0.7;max-width:750px;margin:0 auto;line-height:1.7}
+
+.tab-content{display:none;animation:fadeIn 0.5s}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.stepper{display:flex;justify-content:space-between;position:relative;margin-bottom:60px;padding:0 20px;max-width:1200px;margin-left:auto;margin-right:auto}
+.stepper::before{content:'';position:absolute;top:25px;left:5%;right:5%;height:2px;background:rgba(212,175,55,0.2);z-index:0}
+.stepper-progress{position:absolute;top:25px;left:5%;height:2px;background:linear-gradient(90deg,#d4af37,#f4e5b0);z-index:1;transition:width 1s ease;width:0}
+.step{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;flex:1;cursor:pointer;transition:all 0.3s}
+.step-circle{width:50px;height:50px;border-radius:50%;background:#1a1a1a;border:2px solid rgba(212,175,55,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;transition:all 0.4s;margin-bottom:12px}
+.step.active .step-circle{background:linear-gradient(135deg,#d4af37,#b8941f);border-color:#d4af37;box-shadow:0 0 30px rgba(212,175,55,0.5);transform:scale(1.15)}
+.step.completed .step-circle{background:#28a745;border-color:#28a745}
+.step.completed .step-circle::after{content:'✓';color:#fff;font-weight:bold;font-size:20px}
+.step-label{font-size:11px;letter-spacing:1px;text-align:center;color:#f4e5b0;opacity:0.7;max-width:100px;line-height:1.4}
+.step.active .step-label{color:#d4af37;opacity:1;font-weight:600}
+.step.completed .step-label{color:#28a745;opacity:0.9}
+.step-time{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#d4af37;margin-top:5px;opacity:0.6}
+
+.process-card{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:15px;padding:30px;margin-bottom:20px;max-width:1200px;margin-left:auto;margin-right:auto;transition:all 0.4s;position:relative;overflow:hidden}
+.process-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,#d4af37,transparent)}
+.process-card:hover{border-color:#d4af37;transform:translateX(5px)}
+.process-card.completed{border-color:#28a745;background:rgba(40,167,69,0.03)}
+.process-card.completed::before{background:linear-gradient(180deg,#28a745,transparent)}
+.process-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:15px}
+.process-title{font-size:22px;font-weight:300;color:#d4af37;letter-spacing:1px}
+.process-meta{display:flex;gap:10px;flex-wrap:wrap}
+.process-tag{padding:4px 12px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);border-radius:15px;font-size:10px;letter-spacing:1px;color:#f4e5b0;text-transform:uppercase}
+.process-tag.time{background:rgba(79,172,254,0.1);border-color:rgba(79,172,254,0.3);color:#4facfe}
+.process-tag.place{background:rgba(244,229,176,0.1);border-color:rgba(244,229,176,0.3);color:#f4e5b0}
+.process-tag.legal{background:rgba(40,167,69,0.1);border-color:rgba(40,167,69,0.3);color:#28a745}
+.process-desc{font-size:14px;line-height:1.8;opacity:0.85;margin-bottom:20px;font-style:italic}
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:20px}
+.process-step{padding:12px;background:rgba(0,0,0,0.3);border:1px solid rgba(212,175,55,0.1);border-radius:8px;font-size:12px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.process-step-num{min-width:24px;height:24px;background:#d4af37;color:#0a0a0a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0}
+.process-step-text{flex:1;color:#f4e5b0}
+.process-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:15px;border-top:1px solid rgba(212,175,55,0.1)}
+.process-btn{padding:8px 16px;background:transparent;border:1px solid rgba(212,175,55,0.4);color:#d4af37;font-size:10px;letter-spacing:2px;text-transform:uppercase;border-radius:15px;cursor:pointer;transition:all 0.3s;font-family:inherit;font-weight:600}
+.process-btn:hover{background:#d4af37;color:#0a0a0a}
+.process-btn.primary{background:#d4af37;color:#0a0a0a}
+.process-btn.success{border-color:rgba(40,167,69,0.4);color:#28a745}
+
+.financial-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:30px;max-width:1200px;margin-left:auto;margin-right:auto}
+.fin-card{background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:12px;padding:20px;text-align:center}
+.fin-value{font-size:28px;font-weight:200;color:#d4af37;letter-spacing:2px;margin-bottom:5px}
+.fin-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:0.7}
+.fin-change{font-size:11px;color:#28a745;margin-top:5px;letter-spacing:1px}
+
+.payment-timeline{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:15px;padding:30px;margin-bottom:30px;max-width:1200px;margin-left:auto;margin-right:auto}
+.payment-item{display:grid;grid-template-columns:100px 1fr 120px 100px;gap:15px;padding:15px;border-bottom:1px solid rgba(212,175,55,0.1);align-items:center}
+.payment-item:last-child{border-bottom:none}
+.payment-date{font-size:12px;color:#d4af37;letter-spacing:1px}
+.payment-desc{font-size:13px;color:#fff}
+.payment-desc small{display:block;font-size:11px;opacity:0.7;margin-top:3px;font-style:italic}
+.payment-amount{font-size:15px;color:#f4e5b0;font-weight:600;text-align:right}
+.payment-status{padding:4px 10px;border-radius:12px;font-size:10px;letter-spacing:1px;text-transform:uppercase;text-align:center;font-weight:600}
+.status-paid{background:rgba(40,167,69,0.15);color:#28a745;border:1px solid rgba(40,167,69,0.3)}
+.status-pending{background:rgba(255,193,7,0.15);color:#ffc107;border:1px solid rgba(255,193,7,0.3)}
+.status-upcoming{background:rgba(108,117,125,0.15);color:#6c757d;border:1px solid rgba(108,117,125,0.3)}
+@media(max-width:768px){.payment-item{grid-template-columns:1fr;gap:8px}.payment-amount{text-align:left}}
+
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1200px;margin:0 auto}
+.doc-card{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:15px;padding:25px;transition:all 0.4s}
+.doc-card:hover{border-color:#d4af37;transform:translateY(-5px)}
+.doc-card.verified{border-color:#28a745;background:rgba(40,167,69,0.03)}
+.doc-icon{font-size:38px;margin-bottom:12px}
+.doc-title{font-size:17px;font-weight:300;color:#d4af37;margin-bottom:8px;letter-spacing:1px}
+.doc-desc{font-size:12px;opacity:0.8;line-height:1.6;margin-bottom:15px;font-style:italic}
+.doc-status{display:inline-block;padding:4px 12px;border-radius:12px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:15px;background:rgba(40,167,69,0.15);color:#28a745;border:1px solid rgba(40,167,69,0.3)}
+.doc-actions{display:flex;gap:8px;flex-wrap:wrap}
+.doc-btn{padding:6px 12px;background:transparent;border:1px solid rgba(212,175,55,0.3);color:#d4af37;font-size:9px;letter-spacing:1px;text-transform:uppercase;border-radius:12px;cursor:pointer;transition:all 0.3s;font-family:inherit}
+.doc-btn:hover{background:#d4af37;color:#0a0a0a}
+
+.security-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1400px;margin:0 auto}
+.security-card{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:15px;padding:28px;transition:all 0.4s;position:relative;overflow:hidden}
+.security-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#28a745,#4facfe)}
+.security-card:hover{border-color:#d4af37;transform:translateY(-5px);box-shadow:0 15px 40px rgba(212,175,55,0.15)}
+.security-icon{font-size:42px;margin-bottom:15px}
+.security-title{font-size:19px;font-weight:300;color:#d4af37;margin-bottom:10px;letter-spacing:1px}
+.security-desc{font-size:13px;line-height:1.7;opacity:0.85;margin-bottom:15px;font-style:italic}
+.security-guarantee{padding:12px;background:rgba(40,167,69,0.05);border:1px solid rgba(40,167,69,0.2);border-radius:10px;font-size:12px;line-height:1.6;color:#f4e5b0}
+.security-guarantee strong{color:#28a745}
+
+.handover-timeline{position:relative;padding-left:50px;max-width:1100px;margin:0 auto}
+.handover-timeline::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#d4af37,transparent)}
+.handover-item{position:relative;margin-bottom:30px;padding:20px;background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:12px;transition:all 0.3s}
+.handover-item:hover{border-color:#d4af37;background:rgba(212,175,55,0.03)}
+.handover-item::before{content:'';position:absolute;left:-38px;top:25px;width:16px;height:16px;border-radius:50%;background:#d4af37;border:3px solid #0a0a0a;box-shadow:0 0 0 2px #d4af37}
+.handover-item.completed::before{background:#28a745;box-shadow:0 0 0 2px #28a745}
+.handover-item.completed{border-color:#28a745;background:rgba(40,167,69,0.03)}
+.handover-title{font-size:17px;color:#d4af37;margin-bottom:8px;font-weight:300;letter-spacing:1px}
+.handover-time{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#f4e5b0;opacity:0.7;margin-bottom:10px}
+.handover-desc{font-size:13px;line-height:1.7;opacity:0.85;font-style:italic}
+.handover-checklist{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.handover-check{display:flex;align-items:center;gap:8px;font-size:12px;opacity:0.85}
+.handover-check::before{content:'✓';color:#28a745;font-weight:bold}
+
+.policy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-bottom:30px;max-width:1200px;margin-left:auto;margin-right:auto}
+.policy-card{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:15px;padding:30px;transition:all 0.4s}
+.policy-card:hover{border-color:#d4af37;transform:translateY(-5px)}
+.policy-icon{font-size:42px;margin-bottom:15px}
+.policy-title{font-size:20px;font-weight:300;color:#d4af37;margin-bottom:10px;letter-spacing:1px}
+.policy-window{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f4e5b0;opacity:0.7;margin-bottom:15px;padding:6px 12px;background:rgba(212,175,55,0.05);border-radius:15px;display:inline-block}
+.policy-desc{font-size:13px;line-height:1.7;opacity:0.85;margin-bottom:15px;font-style:italic}
+.policy-terms{list-style:none;padding:0}
+.policy-terms li{padding:8px 0;border-bottom:1px solid rgba(212,175,55,0.1);font-size:12px;display:flex;gap:10px;align-items:flex-start}
+.policy-terms li::before{content:'◆';color:#d4af37;font-size:8px;margin-top:4px}
+.policy-terms li:last-child{border-bottom:none}
+
+.refund-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-bottom:30px;max-width:1100px;margin-left:auto;margin-right:auto}
+.refund-tier{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:15px;padding:25px;text-align:center;transition:all 0.4s}
+.refund-tier:hover{border-color:#d4af37;transform:translateY(-5px)}
+.refund-tier.highlight{border-color:#28a745;background:rgba(40,167,69,0.03)}
+.refund-window{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f4e5b0;opacity:0.7;margin-bottom:10px}
+.refund-percent{font-size:42px;font-weight:200;color:#d4af37;letter-spacing:2px;margin-bottom:8px}
+.refund-tier.highlight .refund-percent{color:#28a745}
+.refund-desc{font-size:12px;opacity:0.8;line-height:1.6;font-style:italic}
+.refund-condition{margin-top:12px;padding:10px;background:rgba(0,0,0,0.3);border-radius:8px;font-size:11px;line-height:1.5}
+
+.master-header{display:flex;justify-content:space-between;align-items:center;padding:25px;background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:15px;margin-bottom:30px;max-width:1200px;margin-left:auto;margin-right:auto;flex-wrap:wrap;gap:15px}
+.master-progress{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.progress-circle{width:80px;height:80px;border-radius:50%;background:conic-gradient(#d4af37 0deg,#d4af37 calc(var(--progress,0) * 3.6deg),rgba(212,175,55,0.1) calc(var(--progress,0) * 3.6deg));display:flex;align-items:center;justify-content:center;position:relative}
+.progress-circle::before{content:'';position:absolute;width:64px;height:64px;background:#0a0a0a;border-radius:50%}
+.progress-text{position:relative;z-index:1;font-size:18px;font-weight:300;color:#d4af37;letter-spacing:1px}
+.progress-count{font-size:20px;color:#d4af37;font-weight:300;letter-spacing:1px}
+.progress-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:0.7}
+.master-actions{display:flex;gap:10px;flex-wrap:wrap}
+.action-btn{padding:10px 18px;background:transparent;border:1px solid rgba(212,175,55,0.4);color:#d4af37;font-size:11px;letter-spacing:2px;text-transform:uppercase;border-radius:20px;cursor:pointer;transition:all 0.3s;font-family:inherit;font-weight:600}
+.action-btn:hover{background:#d4af37;color:#0a0a0a}
+.action-btn.primary{background:#d4af37;color:#0a0a0a}
+.action-btn.primary:hover{background:#f4e5b0}
+
+.master-section{margin-bottom:25px;background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.15);border-radius:12px;padding:20px;max-width:1200px;margin-left:auto;margin-right:auto}
+.master-section-header{display:flex;align-items:center;gap:12px;margin-bottom:15px;padding-bottom:12px;border-bottom:1px solid rgba(212,175,55,0.15)}
+.master-section-icon{font-size:22px}
+.master-section-title{font-size:16px;font-weight:300;color:#d4af37;letter-spacing:2px;text-transform:uppercase}
+.master-section-count{margin-left:auto;font-size:11px;letter-spacing:2px;color:#f4e5b0;opacity:0.7}
+
+.master-item{display:flex;align-items:flex-start;gap:12px;padding:12px;background:rgba(0,0,0,0.2);border:1px solid rgba(212,175,55,0.1);border-radius:8px;margin-bottom:8px;transition:all 0.3s;cursor:pointer}
+.master-item:hover{border-color:#d4af37;background:rgba(212,175,55,0.03)}
+.master-item.checked{background:rgba(40,167,69,0.05);border-color:rgba(40,167,69,0.3)}
+.master-item.checked .check-box{background:#28a745;border-color:#28a745}
+.master-item.checked .check-box::after{content:'✓';color:#fff;font-size:14px;font-weight:bold}
+.master-item.checked .master-label{text-decoration:line-through;opacity:0.6}
+.check-box{min-width:24px;height:24px;border:2px solid rgba(212,175,55,0.4);border-radius:6px;display:flex;align-items:center;justify-content:center;transition:all 0.3s;flex-shrink:0;margin-top:2px}
+.master-content{flex:1}
+.master-label{font-size:13px;color:#fff;margin-bottom:3px}
+.master-desc{font-size:11px;opacity:0.7;font-style:italic;line-height:1.5}
+.master-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.tag-critical{display:inline-block;padding:2px 6px;background:rgba(220,53,69,0.15);color:#ff6b6b;font-size:8px;letter-spacing:1px;border-radius:6px;text-transform:uppercase;font-weight:600}
+.tag-important{display:inline-block;padding:2px 6px;background:rgba(255,193,7,0.15);color:#ffc107;font-size:8px;letter-spacing:1px;border-radius:6px;text-transform:uppercase;font-weight:600}
+.tag-essential{display:inline-block;padding:2px 6px;background:rgba(79,172,254,0.15);color:#4facfe;font-size:8px;letter-spacing:1px;border-radius:6px;text-transform:uppercase;font-weight:600}
+.tag-govt{display:inline-block;padding:2px 6px;background:rgba(40,167,69,0.15);color:#28a745;font-size:8px;letter-spacing:1px;border-radius:6px;text-transform:uppercase;font-weight:600}
+
+.db-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:30px;max-width:1400px;margin-left:auto;margin-right:auto}
+.db-stat{background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:12px;padding:20px;text-align:center}
+.db-stat-value{font-size:32px;font-weight:200;color:#d4af37;letter-spacing:2px;margin-bottom:5px}
+.db-stat-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;opacity:0.7}
+.db-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px;justify-content:center}
+.db-table{width:100%;max-width:1400px;margin:0 auto;background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:12px;overflow:hidden}
+.db-row{display:grid;grid-template-columns:80px 1fr 120px 120px 120px 100px;gap:10px;padding:15px;border-bottom:1px solid rgba(212,175,55,0.1);align-items:center;font-size:12px}
+.db-row.header{background:rgba(212,175,55,0.1);font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:10px;color:#d4af37}
+.db-row:not(.header):hover{background:rgba(212,175,55,0.03)}
+.db-id{color:#d4af37;font-weight:600;letter-spacing:1px}
+.db-status{padding:3px 8px;border-radius:10px;font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:600;text-align:center}
+.db-empty{text-align:center;padding:60px 20px;color:rgba(255,255,255,0.5);font-style:italic}
+@media(max-width:768px){.db-row{grid-template-columns:1fr;gap:5px}.db-row.header{display:none}}
+
+.form-container{max-width:900px;margin:0 auto}
+.form-card{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:15px;padding:35px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px}
+@media(max-width:768px){.form-grid{grid-template-columns:1fr}}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d4af37;font-weight:600}
+.form-input,.form-select,.form-textarea{width:100%;padding:12px 16px;background:rgba(0,0,0,0.4);border:1px solid rgba(212,175,55,0.2);border-radius:8px;color:#fff;font-size:14px;font-family:inherit;transition:all 0.3s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:#d4af37;background:rgba(0,0,0,0.6)}
+.form-input::placeholder{color:rgba(255,255,255,0.3)}
+.form-textarea{min-height:100px;resize:vertical}
+.form-select option{background:#1a1a1a}
+.form-submit{width:100%;padding:14px;background:linear-gradient(135deg,#d4af37,#b8941f);color:#0a0a0a;border:none;border-radius:8px;font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:600;cursor:pointer;transition:all 0.3s;font-family:inherit;margin-top:10px}
+.form-submit:hover{background:linear-gradient(135deg,#f4e5b0,#d4af37);transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,175,55,0.3)}
+
+.toast-container{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+.toast{background:#1a1a1a;padding:15px 20px;border-radius:10px;border-left:4px solid #d4af37;box-shadow:0 10px 40px rgba(0,0,0,0.5);min-width:300px;max-width:400px;animation:slideIn 0.4s ease-out;display:flex;align-items:center;gap:12px;color:#fff}
+.toast.success{border-left-color:#28a745}
+.toast.info{border-left-color:#4facfe}
+.toast.warning{border-left-color:#ffc107}
+.toast-icon{font-size:24px}
+.toast-content{flex:1}
+.toast-title{color:#d4af37;font-weight:600;font-size:14px;margin-bottom:3px;letter-spacing:1px}
+.toast-message{color:#f4e5b0;font-size:12px;opacity:0.9}
+.toast-close{background:none;border:none;color:#fff;cursor:pointer;font-size:18px;opacity:0.6}
+@keyframes slideIn{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+footer{padding:60px 40px 40px;background:#000;text-align:center;border-top:1px solid rgba(212,175,55,0.2)}
+.footer-brand{font-size:14px;letter-spacing:8px;color:#d4af37;text-transform:uppercase;margin-bottom:15px}
+.footer-tagline{font-size:14px;font-style:italic;opacity:0.6;margin-bottom:30px;letter-spacing:1px}
+.footer-social{display:flex;justify-content:center;gap:15px;margin-bottom:30px}
+.social-btn{width:45px;height:45px;border-radius:50%;border:1px solid rgba(212,175,55,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none;transition:all 0.3s;color:#d4af37}
+.social-btn:hover{background:#d4af37;color:#0a0a0a;transform:translateY(-3px)}
+.footer-copy{font-size:11px;letter-spacing:2px;opacity:0.4;text-transform:uppercase}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .section{padding:60px 20px}
+  .main-nav{padding:12px 20px}
+  .stepper{flex-wrap:wrap;gap:15px}
+  .stepper::before{display:none}
+  .step{flex:0 0 calc(33.33% - 10px)}
+  .form-card{padding:20px}
+}
+
+@media print{
+  body{background:#fff;color:#000}
+  .main-nav,.toast-container,.scroll-indicator,.hero,.footer-social,.action-btn,.process-btn,.form-submit,.db-actions{display:none!important}
+  .section{padding:20px;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<section class="hero">
+  <div class="clouds"></div>
+  <div class="sun"></div>
+  <div class="hero-content">
+    <div class="hero-brand">Serenity • Secure Transaction Platform</div>
+    <h1 class="hero-title">From Booking<br>To Handover<br>To Legacy</h1>
+    <p class="hero-subtitle">Every step authenticated. Every document verified. Every payment tracked. Every risk reversed. A complete platform where deals don't just close — they become legacies.</p>
+    <div class="hero-badges">
+      <div class="hero-badge">🔒 Govt Authenticated</div>
+      <div class="hero-badge">⚖️ Legal Verified</div>
+      <div class="hero-badge">🛡️ Risk Reversed</div>
+      <div class="hero-badge">💯 100% Transparent</div>
+      <div class="hero-badge">🔄 Exit Freedom</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">Begin Secure Journey ↓</div>
+</section>
+
+<nav class="main-nav">
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-tab="confirmation">🎯 Deal Confirmation</button>
+    <button class="nav-tab" data-tab="financial">💰 Financial Tracker</button>
+    <button class="nav-tab" data-tab="legal">⚖️ Legal Formalities</button>
+    <button class="nav-tab" data-tab="security">🔒 Security Platform</button>
+    <button class="nav-tab" data-tab="handover">🏠 Handover Process</button>
+    <button class="nav-tab" data-tab="protection">🛡️ Post-Handover</button>
+    <button class="nav-tab" data-tab="exit">🔄 Exit & Swap</button>
+    <button class="nav-tab" data-tab="refund">💸 Refund Policy</button>
+    <button class="nav-tab" data-tab="master">📋 Master Checklist</button>
+    <button class="nav-tab" data-tab="database">🗄️ Transaction DB</button>
+  </div>
+</nav>
+
+<!-- TAB 1: DEAL CONFIRMATION -->
+<div id="tab-confirmation" class="tab-content active">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">The Journey Begins</div>
+      <h2 class="section-title">Deal Confirmation Process</h2>
+      <p class="section-subtitle">From first meeting to final registration — every step mapped with time, place, and authentication.</p>
+    </div>
+
+    <div class="stepper reveal">
+      <div class="stepper-progress" id="stepperProgress"></div>
+      <div class="step completed" onclick="showProcess(0)"><div class="step-circle"></div><div class="step-label">Initial Meeting</div><div class="step-time">Day 1</div></div>
+      <div class="step completed" onclick="showProcess(1)"><div class="step-circle"></div><div class="step-label">Site Inspection</div><div class="step-time">Day 2-3</div></div>
+      <div class="step active" onclick="showProcess(2)"><div class="step-circle"></div><div class="step-label">Token Booking</div><div class="step-time">Day 4</div></div>
+      <div class="step" onclick="showProcess(3)"><div class="step-circle"></div><div class="step-label">Agreement</div><div class="step-time">Day 5-7</div></div>
+      <div class="step" onclick="showProcess(4)"><div class="step-circle"></div><div class="step-label">Loan Sanction</div><div class="step-time">Day 8-21</div></div>
+      <div class="step" onclick="showProcess(5)"><div class="step-circle"></div><div class="step-label">Registration</div><div class="step-time">Day 22-30</div></div>
+      <div class="step" onclick="showProcess(6)"><div class="step-circle"></div><div class="step-label">Handover</div><div class="step-time">Day 31+</div></div>
+    </div>
+
+    <div id="processContainer">
+      <div class="process-card completed reveal">
+        <div class="process-header">
+          <div class="process-title">Step 1: Initial Consultation Meeting</div>
+          <div class="process-meta">
+            <span class="process-tag time">⏰ Day 1 • 60-90 mins</span>
+            <span class="process-tag place">📍 Serenity Office, C-Scheme</span>
+          </div>
+        </div>
+        <div class="process-desc">First face-to-face meeting to understand requirements, budget, timeline, and preferences. Complete needs assessment with advisor.</div>
+        <div class="process-steps">
+          <div class="process-step"><div class="process-step-num">1</div><div class="process-step-text">Client KYC verification (Aadhaar, PAN)</div></div>
+          <div class="process-step"><div class="process-step-num">2</div><div class="process-step-text">Budget & financing capacity assessment</div></div>
+          <div class="process-step"><div class="process-step-num">3</div><div class="process-step-text">Location & property type preference mapping</div></div>
+          <div class="process-step"><div class="process-step-num">4</div><div class="process-step-text">Timeline & urgency understanding</div></div>
+          <div class="process-step"><div class="process-step-num">5</div><div class="process-step-text">Risk appetite & investment goals discussion</div></div>
+          <div class="process-step"><div class="process-step-num">6</div><div class="process-step-text">7-Day Foresight Plan initiation</div></div>
+        </div>
+        <div class="process-actions">
+          <button class="process-btn success">✓ Completed</button>
+          <button class="process-btn" onclick="downloadProcess('step1')">📥 Download Notes</button>
+        </div>
+      </div>
+
+      <div class="process-card completed reveal">
+        <div class="process-header">
+          <div class="process-title">Step 2: Property Site Inspection</div>
+          <div class="process-meta">
+            <span class="process-tag time">⏰ Day 2-3 • 3-4 hours</span>
+            <span class="process-tag place">📍 Multiple Sites (Jaipur)</span>
+            <span class="process-tag legal">⚖️ Verified</span>
+          </div>
+        </div>
+        <div class="process-desc">Physical visit to shortlisted properties. Day + night visits. Neighborhood analysis. Builder site verification.</div>
+        <div class="process-steps">
+          <div class="process-step"><div class="process-step-num">1</div><div class="process-step-text">Visit 3-5 shortlisted properties</div></div>
+          <div class="process-step"><div class="process-step-num">2</div><div class="process-step-text">Day visit + night visit for each</div></div>
+          <div class="process-step"><div class="process-step-num">3</div><div class="process-step-text">Neighborhood connectivity check</div></div>
+          <div class="process-step"><div class="process-step-num">4</div><div class="process-step-text">Schools, hospitals, markets proximity</div></div>
+          <div class="process-step"><div class="process-step-num">5</div><div class="process-step-text">Builder's previous project visit</div></div>
+          <div class="process-step"><div class="process-step-num">6</div><div class="process-step-text">Site measurement verification</div></div>
+        </div>
+        <div class="process-actions">
+          <button class="process-btn success">✓ Completed</button>
+          <button class="process-btn" onclick="downloadProcess('step2')">📥 Download Report</button>
+        </div>
+      </div>
+
+      <div class="process-card reveal" style="border-color:#d4af37">
+        <div class="process-header">
+          <div class="process-title">Step 3: Token Money & Booking</div>
+          <div class="process-meta">
+            <span class="process-tag time">⏰ Day 4 • 2 hours</span>
+            <span class="process-tag place">📍 Builder Office / Bank</span>
+            <span class="process-tag legal">⚖️ Receipt Mandatory</span>
+          </div>
+        </div>
+        <div class="process-desc">Formal booking with token amount. Receipt generation. All terms documented. Risk reversal activated.</div>
+        <div class="process-steps">
+          <div class="process-step"><div class="process-step-num">1</div><div class="process-step-text">Token amount paid (₹50K - ₹5L via cheque/NEFT)</div></div>
+          <div class="process-step"><div class="process-step-num">2</div><div class="process-step-text">Official receipt with GSTIN obtained</div></div>
+          <div class="process-step"><div class="process-step-num">3</div><div class="process-step-text">Booking form signed by both parties</div></div>
+          <div class="process-step"><div class="process-step-num">4</div><div class="process-step-text">Refund policy terms documented</div></div>
+          <div class="process-step"><div class="process-step-num">5</div><div class="process-step-text">Cancellation clause clearly stated</div></div>
+          <div class="process-step"><div class="process-step-num">6</div><div class="process-step-text">Serenity as witness on booking document</div></div>
+        </div>
+        <div class="process-actions">
+          <button class="process-btn primary" onclick="markComplete(2)">✓ Mark Complete</button>
+          <button class="process-btn" onclick="downloadProcess('step3')">📥 Download Receipt Template</button>
+        </div>
+      </div>
+
+      <div class="process-card reveal">
+        <div class="process-header">
+          <div class="process-title">Step 4: Agreement to Sale (ATS)</div>
+          <div class="process-meta">
+            <span class="process-tag time">⏰ Day 5-7 • 2-3 days</span>
+            <span class="process-tag place">📍 Lawyer Office</span>
+            <span class="process-tag legal">⚖️ Legal Review</span>
+          </div>
+        </div>
+        <div class="process-desc">Detailed Agreement to Sale drafted and reviewed by independent lawyer. All clauses negotiated and finalized.</div>
+        <div class="process-steps">
+          <div class="process-step"><div class="process-step-num">1</div><div class="process-step-text">Draft ATS prepared by builder's lawyer</div></div>
+          <div class="process-step"><div class="process-step-num">2</div><div class="process-step-text">Independent lawyer review (client's side)</div></div>
+          <div class="process-step"><div class="process-step-num">3</div><div class="process-step-text">Negotiation of penalty clauses</div></div>
+          <div class="process-step"><div class="process-step-num">4</div><div class="process-step-text">Possession date with penalty finalized</div></div>
+          <div class="process-step"><div class="process-step-num">5</div><div class="process-step-text">Payment schedule linked to milestones</div></div>
+          <div class="process-step"><div class="process-step-num">6</div><div class="process-step-text">ATS signed by both parties + 2 witnesses</div></div>
+        </div>
+        <div class="process-actions">
+          <button class="process-btn" onclick="markComplete(3)">✓ Mark Complete</button>
+          <button class="process-btn" onclick="downloadProcess('step4')">📥 Download ATS Template</button>
+        </div>
+      </div>
+
+      <div class="process-card reveal">
+        <div class="process-header">
+          <div class="process-title">Step 5: Home Loan Sanction</div>
+          <div class="process-meta">
+            <span class="process-tag time">⏰ Day 8-21 • 14 days</span>
+            <span class="process-tag place">📍 Bank Branch</span>
+            <span class="process-tag legal">⚖️ Bank Verified</span>
+          </div>
+        </div>
+        <div class="process-desc">Loan application processing, technical & legal valuation by bank, final sanction letter issuance.</div>
+        <div class="process-steps">
+          <div class="process-step"><div class="process-step-num">1</div><div class="process-step-text">Loan application submitted with documents</div></div>
+          <div class="process-step"><div class="process-step-num">2</div><div class="process-step-text">Bank's technical valuation of property</div></div>
+          <div class="process-step"><div class="process-step-num">3</div><div class="process-step-text">Bank's legal verification of title</div></div>
+          <div class="process-step"><div class="process-step-num">4</div><div class="process-step-text">CIBIL score & income verification</div></div>
+          <div class="process-step"><div class="process-step-num">5</div><div class="process-step-text">Sanction letter issued with terms</div></div>
+          <div class="process-step"><div class="process-step-num">6</div><div class="process-step-text">Loan agreement signed</div></div>
+        </div>
+        <div class="process-actions">
+          <button class="process-btn" onclick="markComplete(4)">✓ Mark Complete</button>
+          <button class="process-btn" onclick="downloadProcess('step5')">📥 Download Checklist</button>
+        </div>
+      </div>
+
+      <div class="process-card reveal">
+        <div class="process-header">
+          <div class="process-title">Step 6: Registration at Sub-Registrar</div>
+          <div class="process-meta">
+            <span class="process-tag time">⏰ Day 22-30 • 1 day</span>
+            <span class="process-tag place">📍 Sub-Registrar Office</span>
+            <span class="process-tag legal">🏛️ Govt Authenticated</span>
+          </div>
+        </div>
+        <div class="process-desc">Final registration of sale deed at government sub-registrar office. Stamp duty & registration charges paid. Legal ownership transferred.</div>
+        <div class="process-steps">
+          <div class="process-step"><div class="process-step-num">1</div><div class="process-step-text">Appointment booked at sub-registrar</div></div>
+          <div class="process-step"><div class="process-step-num">2</div><div class="process-step-text">Stamp duty paid (6% male / 5% female)</div></div>
+          <div class="process-step"><div class="process-step-num">3</div><div class="process-step-text">Registration fee paid (1%)</div></div>
+          <div class="process-step"><div class="process-step-num">4</div><div class="process-step-text">Buyer + Seller + 2 witnesses present</div></div>
+          <div class="process-step"><div class="process-step-num">5</div><div class="process-step-text">Biometric verification + photo capture</div></div>
+          <div class="process-step"><div class="process-step-num">6</div><div class="process-step-text">Registered sale deed received</div></div>
+        </div>
+        <div class="process-actions">
+          <button class="process-btn" onclick="markComplete(5)">✓ Mark Complete</button>
+          <button class="process-btn" onclick="downloadProcess('step6')">📥 Download Docs List</button>
+        </div>
+      </div>
+
+      <div class="process-card reveal">
+        <div class="process-header">
+          <div class="process-title">Step 7: Final Handover Ceremony</div>
+          <div class="process-meta">
+            <span class="process-tag time">⏰ Day 31+ • 3-4 hours</span>
+            <span class="process-tag place">📍 Property Site</span>
+            <span class="process-tag">🎉 Celebration</span>
+          </div>
+        </div>
+        <div class="process-desc">Physical possession handover with complete documentation. Keys, all original documents, utility transfers. Griha Pravesh ceremony.</div>
+        <div class="process-steps">
+          <div class="process-step"><div class="process-step-num">1</div><div class="process-step-text">Final inspection with snag list</div></div>
+          <div class="process-step"><div class="process-step-num">2</div><div class="process-step-text">All keys handed over (main, rooms, mail)</div></div>
+          <div class="process-step"><div class="process-step-num">3</div><div class="process-step-text">Original documents transfer</div></div>
+          <div class="process-step"><div class="process-step-num">4</div><div class="process-step-text">Utility meters reading noted</div></div>
+          <div class="process-step"><div class="process-step-num">5</div><div class="process-step-text">Society membership transfer</div></div>
+          <div class="process-step"><div class="process-step-num">6</div><div class="process-step-text">Griha Pravesh / housewarming ceremony</div></div>
+        </div>
+        <div class="process-actions">
+          <button class="process-btn" onclick="markComplete(6)">✓ Mark Complete</button>
+          <button class="process-btn" onclick="downloadProcess('step7')">📥 Download Handover Format</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- TAB 2: FINANCIAL TRACKER -->
+<div id="tab-financial" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Every Rupee Tracked</div>
+      <h2 class="section-title">Financial Transaction Platform</h2>
+      <p class="section-subtitle">Complete transparency on every payment. Terms, modes, timelines — all documented and authenticated.</p>
+    </div>
+
+    <div class="financial-summary reveal">
+      <div class="fin-card"><div class="fin-value">₹75 Lakh</div><div class="fin-label">Total Deal Value</div></div>
+      <div class="fin-card"><div class="fin-value">₹22.5 Lakh</div><div class="fin-label">Amount Paid</div><div class="fin-change">30% Complete</div></div>
+      <div class="fin-card"><div class="fin-value">₹52.5 Lakh</div><div class="fin-label">Amount Pending</div></div>
+      <div class="fin-card"><div class="fin-value">₹15 Lakh</div><div class="fin-label">Next Payment</div><div class="fin-change">Due in 15 days</div></div>
+    </div>
+
+    <div class="payment-timeline reveal">
+      <h3 style="color:#d4af37;font-size:18px;font-weight:300;letter-spacing:2px;margin-bottom:20px;text-transform:uppercase">💳 Payment Schedule & Modes</h3>
+      <div class="payment-item"><div class="payment-date">Day 4</div><div class="payment-desc">Token Money / Booking Amount<small>Receipt #BOK-2026-0847</small></div><div class="payment-amount">₹2,00,000</div><div class="payment-status status-paid">✓ Paid</div></div>
+      <div class="payment-item"><div class="payment-date">Day 7</div><div class="payment-desc">Agreement Value (20%)<small>ATS Signed • NEFT Transfer</small></div><div class="payment-amount">₹13,00,000</div><div class="payment-status status-paid">✓ Paid</div></div>
+      <div class="payment-item"><div class="payment-date">Day 21</div><div class="payment-desc">On Loan Sanction (10%)<small>Bank Disbursement • SBI</small></div><div class="payment-amount">₹7,50,000</div><div class="payment-status status-paid">✓ Paid</div></div>
+      <div class="payment-item"><div class="payment-date">Day 45</div><div class="payment-desc">On Foundation Completion (15%)<small>Milestone Linked • Cheque</small></div><div class="payment-amount">₹11,25,000</div><div class="payment-status status-pending">◐ Pending</div></div>
+      <div class="payment-item"><div class="payment-date">Day 90</div><div class="payment-desc">On Plinth Level (15%)<small>Milestone Linked</small></div><div class="payment-amount">₹11,25,000</div><div class="payment-status status-upcoming">○ Upcoming</div></div>
+      <div class="payment-item"><div class="payment-date">Day 180</div><div class="payment-desc">On Structure Complete (15%)<small>Milestone Linked</small></div><div class="payment-amount">₹11,25,000</div><div class="payment-status status-upcoming">○ Upcoming</div></div>
+      <div class="payment-item"><div class="payment-date">Day 270</div><div class="payment-desc">On Final Possession (25%)<small>Including Registration</small></div><div class="payment-amount">₹18,75,000</div><div class="payment-status status-upcoming">○ Upcoming</div></div>
+    </div>
+
+    <div style="max-width:1000px;margin:30px auto;padding:25px;background:rgba(212,175,55,0.03);border:1px solid rgba(212,175,55,0.2);border-radius:15px" class="reveal">
+      <h3 style="color:#d4af37;font-size:18px;font-weight:300;letter-spacing:2px;margin-bottom:15px">💳 Accepted Payment Modes</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px">
+        <div style="padding:15px;background:rgba(0,0,0,0.3);border-radius:10px;text-align:center"><div style="font-size:28px;margin-bottom:8px">🏦</div><div style="font-size:12px;font-weight:600;color:#d4af37">NEFT / RTGS</div><div style="font-size:10px;opacity:0.7;margin-top:3px">Fully Traceable</div></div>
+        <div style="padding:15px;background:rgba(0,0,0,0.3);border-radius:10px;text-align:center"><div style="font-size:28px;margin-bottom:8px">📝</div><div style="font-size:12px;font-weight:600;color:#d4af37">Cheque / DD</div><div style="font-size:10px;opacity:0.7;margin-top:3px">Bank Guarantee</div></div>
+        <div style="padding:15px;background:rgba(0,0,0,0.3);border-radius:10px;text-align:center"><div style="font-size:28px;margin-bottom:8px">💳</div><div style="font-size:12px;font-weight:600;color:#d4af37">Home Loan</div><div style="font-size:10px;opacity:0.7;margin-top:3px">Bank Disbursement</div></div>
+        <div style="padding:15px;background:rgba(0,0,0,0.3);border-radius:10px;text-align:center"><div style="font-size:28px;margin-bottom:8px">📱</div><div style="font-size:12px;font-weight:600;color:#d4af37">UPI</div><div style="font-size:10px;opacity:0.7;margin-top:3px">Up to ₹1 Lakh</div></div>
+      </div>
+      <p style="font-size:12px;opacity:0.7;margin-top:15px;font-style:italic;text-align:center">⚠️ Cash payments above ₹20,000 prohibited under Income Tax Act. All transactions must be through banking channels.</p>
+    </div>
+  </section>
+</div>
+
+<!-- TAB 3: LEGAL FORMALITIES -->
+<div id="tab-legal" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Government Authenticated</div>
+      <h2 class="section-title">Legal Formalities & Documents</h2>
+      <p class="section-subtitle">Every document verified. Every authentication in place. Zero legal risk, complete peace of mind.</p>
+    </div>
+
+    <div class="doc-grid">
+      <div class="doc-card verified reveal"><div class="doc-icon">📜</div><div class="doc-title">RERA Registration</div><div class="doc-status">✓ Verified</div><div class="doc-desc">Project registered under Rajasthan RERA. Registration number, approval date, escrow account details verified.</div><div class="doc-actions"><button class="doc-btn" onclick="verifyDoc('rera')">🔍 Verify Now</button><button class="doc-btn" onclick="downloadDoc('RERA Certificate')">📥 Download</button></div></div>
+      <div class="doc-card verified reveal"><div class="doc-icon">🏛️</div><div class="doc-title">Title Deed (30-Year)</div><div class="doc-status">✓ Verified</div><div class="doc-desc">Complete 30-year title trace by independent lawyer. No litigation, no family disputes.</div><div class="doc-actions"><button class="doc-btn" onclick="verifyDoc('title')">🔍 Verify Now</button><button class="doc-btn" onclick="downloadDoc('Title Deed')">📥 Download</button></div></div>
+      <div class="doc-card verified reveal"><div class="doc-icon">📋</div><div class="doc-title">Encumbrance Certificate</div><div class="doc-status">✓ Verified</div><div class="doc-desc">From sub-registrar office. Confirms no mortgage, no lien, no legal claim for last 30 years.</div><div class="doc-actions"><button class="doc-btn" onclick="verifyDoc('ec')">🔍 Verify Now</button><button class="doc-btn" onclick="downloadDoc('EC')">📥 Download</button></div></div>
+      <div class="doc-card verified reveal"><div class="doc-icon">🗺️</div><div class="doc-title">Approved Building Plan</div><div class="doc-status">✓ Verified</div><div class="doc-desc">JDA approved layout and building plan. Floor plans, elevation, structural drawings.</div><div class="doc-actions"><button class="doc-btn" onclick="verifyDoc('plan')">🔍 Verify Now</button><button class="doc-btn" onclick="downloadDoc('Building Plan')">📥 Download</button></div></div>
+      <div class="doc-card verified reveal"><div class="doc-icon">🔥</div><div class="doc-title">Fire NOC</div><div class="doc-status">✓ Verified</div><div class="doc-desc">No Objection Certificate from Fire Department. Mandatory for buildings above certain height.</div><div class="doc-actions"><button class="doc-btn" onclick="verifyDoc('fire')">🔍 Verify Now</button><button class="doc-btn" onclick="downloadDoc('Fire NOC')">📥 Download</button></div></div>
+      <div class="doc-card verified reveal"><div class="doc-icon">💧</div><div class="doc-title">Water & Electricity NOC</div><div class="doc-status">✓ Verified</div><div class="doc-desc">No Objection from JVVNL for water supply and electricity connection to property.</div><div class="doc-actions"><button class="doc-btn" onclick="verifyDoc('utility')">🔍 Verify Now</button><button class="doc-btn" onclick="downloadDoc('Utility NOC')">📥 Download</button></div></div>
+      <div class="doc-card verified reveal"><div class="doc-icon">🌱</div><div class="doc-title">Environment Clearance</div><div class="doc-status">✓ Verified</div><div class="doc-desc">Environmental impact assessment and clearance from state environment department.</div><div class="doc-actions"><button class="doc-btn" onclick="verifyDoc('env')">🔍 Verify Now</button><button class="doc-btn" onclick="downloadDoc('Env Clearance')">📥 Download</button></div></div>
+      <div class="doc-card verified reveal"><div class="doc-icon">🏗️</div><div class="doc-title">Land Use Conversion (NA)</div><div class="doc-status">✓ Verified</div><div class="doc-desc">Conversion to non-agricultural use from revenue department. Critical for legal construction.</div><div class="doc-actions"><button class="doc-btn" onclick="verifyDoc('na')">🔍 Verify Now</button><button class="doc-btn" onclick="downloadDoc('NA Conversion')">📥 Download</button></div></div>
+      <div class="doc-card verified reveal"><div class="doc-icon">📝</div><div class="doc-title">Sale Deed (Registered)</div><div class="doc-status">✓ Verified</div><div class="doc-desc">Final registered sale deed at sub-registrar office. Proof of legal ownership transfer.</div><div class="doc-actions"><button class="doc-btn" onclick="verifyDoc('deed')">🔍 Verify Now</button><button class="doc-btn" onclick="downloadDoc('Sale Deed')">📥 Download</button></div></div>
+      <div class="doc-card verified reveal"><div class="doc-icon">🏠</div><div class="doc-title">Occupancy Certificate</div><div class="doc-status">✓ Verified</div><div class="doc-desc">Certificate from local authority confirming building is fit for occupation.</div><div class="doc-actions"><button class="doc-btn" onclick="verifyDoc('oc')">🔍 Verify Now</button><button class="doc-btn" onclick="downloadDoc('OC')">📥 Download</button></div></div>
+      <div class="doc-card verified reveal"><div class="doc-icon">🏢</div><div class="doc-title">Completion Certificate</div><div class="doc-status">✓ Verified</div><div class="doc-desc">Confirms construction completed as per approved plan. Required for property tax.</div><div class="doc-actions"><button class="doc-btn" onclick="verifyDoc('cc')">🔍 Verify Now</button><button class="doc-btn" onclick="downloadDoc('CC')">📥 Download</button></div></div>
+      <div class="doc-card verified reveal"><div class="doc-icon">🧾</div><div class="doc-title">Property Tax Receipts</div><div class="doc-status">✓ Verified</div><div class="doc-desc">All property tax paid up to date. No outstanding dues. Latest receipt from municipal corp.</div><div class="doc-actions"><button class="doc-btn" onclick="verifyDoc('tax')">🔍 Verify Now</button><button class="doc-btn" onclick="downloadDoc('Tax Receipts')">📥 Download</button></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- TAB 4: SECURITY PLATFORM -->
+<div id="tab-security" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Your Protection, Our Promise</div>
+      <h2 class="section-title">Security & Risk Reversal Platform</h2>
+      <p class="section-subtitle">Every risk reversed. Every guarantee documented. Sleep peacefully — we've got your back.</p>
+    </div>
+
+    <div class="security-grid">
+      <div class="security-card reveal"><div class="security-icon">🛡️</div><div class="security-title">Legal Error Insurance</div><div class="security-desc">If our verification misses a critical legal flaw causing you loss, we cover up to ₹5 Lakh in documented losses.</div><div class="security-guarantee"><strong>Guarantee:</strong> 1,247+ deals verified. Zero errors passed. But if it happens, we're accountable.</div></div>
+      <div class="security-card reveal"><div class="security-icon">💰</div><div class="security-title">Money-Back Promise</div><div class="security-desc">If within 30 days of paid session you feel advisory didn't save you at least 2x the fee, we refund 100%.</div><div class="security-guarantee"><strong>Guarantee:</strong> Pay ₹9,999 → If we don't save you ₹20,000+, full refund. No questions asked.</div></div>
+      <div class="security-card reveal"><div class="security-icon">🔒</div><div class="security-title">100% Confidentiality</div><div class="security-desc">Every document, discussion, insight — strictly confidential. Signed NDA before first session.</div><div class="security-guarantee"><strong>Guarantee:</strong> Signed NDA + encrypted storage + limited access. Your privacy is sacred.</div></div>
+      <div class="security-card reveal"><div class="security-icon">⚖️</div><div class="security-title">Zero Builder Commission</div><div class="security-desc">We take ₹0 from builders, sellers, or any deal party. Our only income is your advisory fee.</div><div class="security-guarantee"><strong>Guarantee:</strong> Written declaration of zero commission. We work ONLY for you. Always.</div></div>
+      <div class="security-card reveal"><div class="security-icon">📋</div><div class="security-title">Document Authentication</div><div class="security-desc">Every document verified against government databases. RERA portal, sub-registrar records.</div><div class="security-guarantee"><strong>Guarantee:</strong> Real-time verification with official sources. No fake documents pass our check.</div></div>
+      <div class="security-card reveal"><div class="security-icon">⏰</div><div class="security-title">Time-Bound Delivery</div><div class="security-desc">7-day foresight plan delivered on schedule. Every day mapped. If we delay, next session free.</div><div class="security-guarantee"><strong>Guarantee:</strong> Day 1: Consultation. Day 2-6: Analysis. Day 7: Complete blueprint. Always.</div></div>
+      <div class="security-card reveal"><div class="security-icon">🏛️</div><div class="security-title">Government Compliance</div><div class="security-desc">All transactions follow Income Tax Act, RERA, benami laws, FEMA (for NRIs). 100% legal compliance.</div><div class="security-guarantee"><strong>Guarantee:</strong> Every deal structured for complete legal compliance. No shortcuts, ever.</div></div>
+      <div class="security-card reveal"><div class="security-icon">🔄</div><div class="security-title">Exit Freedom Guarantee</div><div class="security-desc">3-month post-handover exit window. If property doesn't meet expectations, exit or swap — penalty-free.</div><div class="security-guarantee"><strong>Guarantee:</strong> 90 days to decide. If not satisfied, full support for exit or swap.</div></div>
+      <div class="security-card reveal"><div class="security-icon">📞</div><div class="security-title">Lifetime Support</div><div class="security-desc">Post-deal support for 1 year. Any query, any issue — we're available. Your success is our reputation.</div><div class="security-guarantee"><strong>Guarantee:</strong> 1 year free advisory after deal closure. Plus lifetime access to insights library.</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- TAB 5: HANDOVER PROCESS -->
+<div id="tab-handover" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">The Final Step</div>
+      <h2 class="section-title">Handover Ceremony Process</h2>
+      <p class="section-subtitle">From final inspection to Griha Pravesh — every moment documented, celebrated, and secured.</p>
+    </div>
+
+    <div class="handover-timeline">
+      <div class="handover-item completed reveal"><div class="handover-title">1. Final Inspection & Snag List</div><div class="handover-time">📅 7 Days Before Handover • 📍 Property Site</div><div class="handover-desc">Complete walkthrough with builder representative. Document every defect, incomplete work, or deviation from agreement.</div><div class="handover-checklist"><div class="handover-check">All rooms inspected with measurement verification</div><div class="handover-check">Electrical points, switches, fittings tested</div><div class="handover-check">Plumbing — all taps, drains, water pressure checked</div><div class="handover-check">Flooring, tiles, paint quality verified</div><div class="handover-check">Doors, windows, locks functionality tested</div><div class="handover-check">Snag list prepared and signed by both parties</div></div></div>
+      <div class="handover-item completed reveal"><div class="handover-title">2. Snag Rectification</div><div class="handover-time">📅 5 Days Before Handover • 📍 Property Site</div><div class="handover-desc">Builder rectifies all identified snags. Re-inspection to confirm all issues resolved to satisfaction.</div><div class="handover-checklist"><div class="handover-check">All snags from list addressed</div><div class="handover-check">Re-inspection completed</div><div class="handover-check">Snag closure certificate signed</div></div></div>
+      <div class="handover-item reveal" style="border-color:#d4af37"><div class="handover-title">3. Final Payment & Receipt</div><div class="handover-time">📅 Day of Handover • 📍 Builder Office</div><div class="handover-desc">Final payment cleared. All dues settled. Receipt obtained. No outstanding amounts.</div><div class="handover-checklist"><div class="handover-check">Final payment made via banking channel</div><div class="handover-check">No dues certificate obtained</div><div class="handover-check">Maintenance advance paid (if applicable)</div><div class="handover-check">Parking / club membership charges cleared</div></div></div>
+      <div class="handover-item reveal"><div class="handover-title">4. Document Handover</div><div class="handover-time">📅 Day of Handover • 📍 Property Site</div><div class="handover-desc">All original documents handed over to buyer. Complete document kit with inventory list.</div><div class="handover-checklist"><div class="handover-check">Original sale deed</div><div class="handover-check">All previous chain documents</div><div class="handover-check">Building plan approved copy</div><div class="handover-check">Occupancy & Completion Certificate</div><div class="handover-check">All NOCs (fire, water, electricity, environment)</div><div class="handover-check">Tax receipts up to date</div><div class="handover-check">Builder's warranty documents</div><div class="handover-check">Society bylaws & membership form</div></div></div>
+      <div class="handover-item reveal"><div class="handover-title">5. Keys & Access Handover</div><div class="handover-time">📅 Day of Handover • 📍 Property Site</div><div class="handover-desc">Physical possession symbolized through key handover. All access devices transferred.</div><div class="handover-checklist"><div class="handover-check">Main door keys (minimum 3 sets)</div><div class="handover-check">All room keys</div><div class="handover-check">Mailbox keys</div><div class="handover-check">Parking slot keys / access card</div><div class="handover-check">Society access card / RFID</div><div class="handover-check">Club / gym access card</div><div class="handover-check">All remote controls (gate, garage)</div></div></div>
+      <div class="handover-item reveal"><div class="handover-title">6. Utility Transfer</div><div class="handover-time">📅 Day of Handover • 📍 Multiple Offices</div><div class="handover-desc">All utility connections transferred to buyer's name. Meter readings noted. New bills started.</div><div class="handover-checklist"><div class="handover-check">Electricity meter reading noted & transfer done</div><div class="handover-check">Water connection transferred</div><div class="handover-check">Gas pipeline connection (if applicable)</div><div class="handover-check">Internet / cable TV transfer initiated</div><div class="handover-check">Property tax mutation in municipal records</div></div></div>
+      <div class="handover-item reveal"><div class="handover-title">7. Society Membership</div><div class="handover-time">📅 Within 7 Days • 📍 Society Office</div><div class="handover-desc">Formal membership in resident welfare society / apartment association. Rights and responsibilities documented.</div><div class="handover-checklist"><div class="handover-check">Membership form filled & submitted</div><div class="handover-check">Membership fee paid</div><div class="handover-check">Society bylaws received & read</div><div class="handover-check">Added to society WhatsApp / communication groups</div><div class="handover-check">Meeting schedule received</div></div></div>
+      <div class="handover-item reveal" style="border-color:#28a745;background:rgba(40,167,69,0.03)"><div class="handover-title">8. Griha Pravesh Ceremony</div><div class="handover-time">📅 Auspicious Date • 📍 Your New Home</div><div class="handover-desc">Traditional housewarming ceremony. Blessings for new beginning. Celebration with family & friends. Serenity team present.</div><div class="handover-checklist"><div class="handover-check">Vastu puja / griha pravesh ceremony performed</div><div class="handover-check">First cooking in new kitchen</div><div class="handover-check">Family & friends celebration</div><div class="handover-check">Professional photos taken for memories</div><div class="handover-check">Serenity team blessing & gift</div></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- TAB 6: POST-HANDOVER -->
+<div id="tab-protection" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Beyond The Handover</div>
+      <h2 class="section-title">3-Month Protection Window</h2>
+      <p class="section-subtitle">After handover, we don't disappear. 90 days of complete protection, support, and peace of mind.</p>
+    </div>
+
+    <div class="security-grid">
+      <div class="security-card reveal"><div class="security-icon">📅</div><div class="security-title">Days 1-7: Immediate Support</div><div class="security-desc">Any issues discovered after moving in — structural, plumbing, electrical — reported and builder rectification initiated.</div><div class="security-guarantee"><strong>Coverage:</strong> Unlimited snag reports. Builder coordination. Daily follow-up until resolved.</div></div>
+      <div class="security-card reveal"><div class="security-icon">🛠️</div><div class="security-title">Days 8-30: Defect Liability</div><div class="security-desc">Builder's defect liability period activated. Any construction defects identified and rectified at builder's cost.</div><div class="security-guarantee"><strong>Coverage:</strong> Structural defects (5 years), fittings (1 year), plumbing/electrical (1 year).</div></div>
+      <div class="security-card reveal"><div class="security-icon">🔄</div><div class="security-title">Days 31-60: Exit Window Open</div><div class="security-desc">If property doesn't meet expectations, exit or swap option available. Complete support for alternative arrangement.</div><div class="security-guarantee"><strong>Coverage:</strong> Full exit support. Swap to another property. No penalty if genuine issues found.</div></div>
+      <div class="security-card reveal"><div class="security-icon">📊</div><div class="security-title">Days 61-90: Satisfaction Review</div><div class="security-desc">Complete satisfaction audit. All promises verified. Feedback documented. Future advisory roadmap prepared.</div><div class="security-guarantee"><strong>Coverage:</strong> Personal review meeting. Written satisfaction certificate. Referral request (if happy).</div></div>
+      <div class="security-card reveal"><div class="security-icon">📞</div><div class="security-title">Lifetime: Advisory Access</div><div class="security-desc">Beyond 90 days — lifetime access to advisory network. Any query, any time. Your success is our legacy.</div><div class="security-guarantee"><strong>Coverage:</strong> Lifetime WhatsApp access. Quarterly market updates. Priority for next deals.</div></div>
+      <div class="security-card reveal"><div class="security-icon">💎</div><div class="security-title">Builder Warranty Tracking</div><div class="security-desc">We track all builder warranties on your behalf. Reminders before expiry. Claims assistance when needed.</div><div class="security-guarantee"><strong>Coverage:</strong> 5-year structural, 1-year fittings, 6-month appliances — all tracked.</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- TAB 7: EXIT & SWAP -->
+<div id="tab-exit" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Your Freedom, Our Promise</div>
+      <h2 class="section-title">Exit & Swap Policy</h2>
+      <p class="section-subtitle">Complete freedom to exit or swap within protection window. No penalty, no hassle, no regrets.</p>
+    </div>
+
+    <div class="policy-grid">
+      <div class="policy-card reveal"><div class="policy-icon">🚪</div><div class="policy-title">Complete Exit Option</div><div class="policy-window">📅 0-90 Days Post-Handover</div><div class="policy-desc">If property doesn't meet expectations or genuine issues found, exit completely with full refund support.</div><ul class="policy-terms"><li>Full refund of amount paid (minus registration charges only)</li><li>Builder coordination for buyback (if applicable)</li><li>Alternative property identification support</li><li>Legal assistance for exit documentation</li><li>No Serenity advisory fee charged if exit within 30 days</li><li>Complete confidentiality maintained</li></ul></div>
+      <div class="policy-card reveal"><div class="policy-icon">🔄</div><div class="policy-title">Property Swap Option</div><div class="policy-window">📅 0-90 Days Post-Handover</div><div class="policy-desc">Don't like the property? Swap it for another one from our verified portfolio. Same value, different choice.</div><ul class="policy-terms"><li>Swap with any verified property in portfolio</li><li>Value adjustment handled transparently</li><li>All legal formalities managed by Serenity</li><li>No additional advisory fee for first swap</li><li>Same 90-day protection on new property</li><li>One-time swap allowed per client</li></ul></div>
+      <div class="policy-card reveal"><div class="policy-icon">💼</div><div class="policy-title">Investment Re-deployment</div><div class="policy-window">📅 Anytime After 90 Days</div><div class="policy-desc">After protection period, if you want to re-deploy capital to another investment — we assist with resale strategy.</div><ul class="policy-terms"><li>Market valuation assistance</li><li>Buyer identification from our network</li><li>Negotiation support for best price</li><li>Legal documentation handled</li><li>Reinvestment advisory for next property</li><li>Tax optimization guidance (Section 54)</li></ul></div>
+      <div class="policy-card reveal"><div class="policy-icon">🏦</div><div class="policy-title">Loan Transfer Support</div><div class="policy-window">📅 Anytime</div><div class="policy-desc">If you want to transfer home loan to another bank for better rate — complete assistance provided.</div><ul class="policy-terms"><li>Balance transfer to lower-rate bank</li><li>All documentation managed</li><li>Best rate negotiation with banks</li><li>Zero advisory fee for loan transfer</li><li>Typical savings: 0.5-1% interest rate</li><li>Complete process in 15-21 days</li></ul></div>
+    </div>
+
+    <div style="max-width:1000px;margin:40px auto;padding:25px;background:rgba(212,175,55,0.03);border:1px solid rgba(212,175,55,0.2);border-radius:15px;text-align:center" class="reveal">
+      <h3 style="color:#d4af37;font-size:20px;font-weight:300;letter-spacing:2px;margin-bottom:15px">🌟 The Freedom Promise</h3>
+      <p style="font-size:14px;line-height:1.8;opacity:0.85;font-style:italic">"We don't just close deals — we ensure you're happy with them. If at any point in the first 90 days you feel this property isn't right for you, we'll help you exit or swap — <strong style="color:#d4af37">completely free, completely confidential, completely supported</strong>."</p>
+    </div>
+  </section>
+</div>
+
+<!-- TAB 8: REFUND POLICY -->
+<div id="tab-refund" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Fair & Transparent</div>
+      <h2 class="section-title">Booking Refund Policy</h2>
+      <p class="section-subtitle">Clear terms at every stage. No surprises. No hidden clauses. Complete transparency.</p>
+    </div>
+
+    <div class="refund-tiers reveal">
+      <div class="refund-tier highlight"><div class="refund-window">📅 0-7 Days After Booking</div><div class="refund-percent">100%</div><div class="refund-desc">Complete refund of token money. No questions asked. Cooling-off period.</div><div class="refund-condition"><strong>Condition:</strong> Written request within 7 days. Full refund in 7 working days.</div></div>
+      <div class="refund-tier"><div class="refund-window">📅 8-30 Days After Booking</div><div class="refund-percent">90%</div><div class="refund-desc">90% refund of amount paid. 10% retained as administrative charges.</div><div class="refund-condition"><strong>Condition:</strong> Written request with valid reason. Refund in 15 working days.</div></div>
+      <div class="refund-tier"><div class="refund-window">📅 31-90 Days After Booking</div><div class="refund-percent">75%</div><div class="refund-desc">75% refund of amount paid. 25% retained for commitment period.</div><div class="refund-condition"><strong>Condition:</strong> Genuine reasons only. Refund in 30 days.</div></div>
+      <div class="refund-tier"><div class="refund-window">📅 91+ Days After Booking</div><div class="refund-percent">Case-by-Case</div><div class="refund-desc">Evaluated individually. Serenity mediates between buyer and builder.</div><div class="refund-condition"><strong>Condition:</strong> Mutual agreement or RERA intervention. Resolution: 60 days.</div></div>
+    </div>
+
+    <div style="max-width:1100px;margin:40px auto;background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.2);border-radius:15px;padding:30px" class="reveal">
+      <h3 style="color:#d4af37;font-size:18px;font-weight:300;letter-spacing:2px;margin-bottom:20px;text-transform:uppercase">📋 Refund Eligibility Conditions</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px">
+        <div style="padding:15px;background:rgba(40,167,69,0.05);border:1px solid rgba(40,167,69,0.2);border-radius:10px"><div style="font-size:13px;font-weight:600;color:#28a745;margin-bottom:8px">✓ ELIGIBLE FOR REFUND</div><ul style="font-size:12px;line-height:1.8;opacity:0.85;padding-left:15px"><li>Loan rejection by bank</li><li>Legal defect discovered</li><li>RERA non-compliance by builder</li><li>Significant deviation from agreement</li><li>Force majeure (natural disaster)</li><li>Death / medical emergency</li><li>Job transfer to another city</li></ul></div>
+        <div style="padding:15px;background:rgba(255,193,7,0.05);border:1px solid rgba(255,193,7,0.2);border-radius:10px"><div style="font-size:13px;font-weight:600;color:#ffc107;margin-bottom:8px">⚠️ PARTIAL REFUND</div><ul style="font-size:12px;line-height:1.8;opacity:0.85;padding-left:15px"><li>Change of mind (within 30 days)</li><li>Financial constraint (documented)</li><li>Family disagreement</li><li>Better opportunity elsewhere</li><li>Market condition change</li></ul></div>
+        <div style="padding:15px;background:rgba(220,53,69,0.05);border:1px solid rgba(220,53,69,0.2);border-radius:10px"><div style="font-size:13px;font-weight:600;color:#ff6b6b;margin-bottom:8px">✗ NOT ELIGIBLE</div><ul style="font-size:12px;line-height:1.8;opacity:0.85;padding-left:15px"><li>Speculation loss</li><li>Benami transaction discovered</li><li>Fraudulent documentation</li><li>After possession (beyond 90 days)</li><li>Violation of agreement terms</li></ul></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- TAB 9: MASTER CHECKLIST -->
+<div id="tab-master" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Complete Necessities</div>
+      <h2 class="section-title">Master Transaction Checklist</h2>
+      <p class="section-subtitle">Every necessity, every formality, every authentication — in one comprehensive checklist. Track, download, share, print.</p>
+    </div>
+
+    <div class="master-header reveal">
+      <div class="master-progress">
+        <div class="progress-circle" id="masterProgressCircle" style="--progress:0"><div class="progress-text" id="masterProgressText">0%</div></div>
+        <div><div class="progress-count"><span id="masterChecked">0</span> / <span id="masterTotal">0</span> Complete</div><div class="progress-label">Transaction Readiness</div></div>
+      </div>
+      <div class="master-actions">
+        <button class="action-btn primary" onclick="downloadMaster()">📥 Download</button>
+        <button class="action-btn" onclick="shareMaster()">🔗 Share</button>
+        <button class="action-btn" onclick="printMaster()">🖨️ Print</button>
+        <button class="action-btn" onclick="resetMaster()">🔄 Reset</button>
+      </div>
+    </div>
+
+    <div id="masterChecklist"></div>
+  </section>
+</div>
+
+<!-- TAB 10: DATABASE -->
+<div id="tab-database" class="tab-content">
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-label">Your Transaction Vault</div>
+      <h2 class="section-title">Transaction Database</h2>
+      <p class="section-subtitle">Every deal, every document, every payment — securely saved. Access anytime, anywhere.</p>
+    </div>
+
+    <div class="db-stats reveal">
+      <div class="db-stat"><div class="db-stat-value" id="dbTotal">0</div><div class="db-stat-label">Total Transactions</div></div>
+      <div class="db-stat"><div class="db-stat-value" id="dbActive">0</div><div class="db-stat-label">Active Deals</div></div>
+      <div class="db-stat"><div class="db-stat-value" id="dbCompleted">0</div><div class="db-stat-label">Completed</div></div>
+      <div class="db-stat"><div class="db-stat-value" id="dbValue">₹0</div><div class="db-stat-label">Total Value</div></div>
+    </div>
+
+    <div class="db-actions reveal">
+      <button class="action-btn primary" onclick="addTransaction()">➕ Add New Transaction</button>
+      <button class="action-btn" onclick="exportDatabase()">📥 Export All</button>
+      <button class="action-btn" onclick="importDatabase()">📤 Import</button>
+      <button class="action-btn" onclick="clearDatabase()">🗑️ Clear All</button>
+    </div>
+
+    <div class="form-container reveal" id="transactionForm" style="display:none">
+      <div class="form-card">
+        <h3 style="color:#d4af37;font-size:18px;font-weight:300;letter-spacing:2px;margin-bottom:20px;text-transform:uppercase">📝 New Transaction Entry</h3>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Transaction ID</label><input type="text" class="form-input" id="txnId" placeholder="TXN-2026-001"></div>
+          <div class="form-group"><label class="form-label">Client Name</label><input type="text" class="form-input" id="txnClient" placeholder="Full Name"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Property Location</label><input type="text" class="form-input" id="txnLocation" placeholder="Jagatpura, Jaipur"></div>
+          <div class="form-group"><label class="form-label">Deal Value (₹)</label><input type="number" class="form-input" id="txnValue" placeholder="7500000"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Transaction Type</label><select class="form-select" id="txnType"><option>Residential Purchase</option><option>Commercial Purchase</option><option>Plot Purchase</option><option>Property Sale</option><option>Rental Agreement</option><option>Joint Venture</option></select></div>
+          <div class="form-group"><label class="form-label">Status</label><select class="form-select" id="txnStatus"><option>Active</option><option>Under Verification</option><option>Completed</option><option>On Hold</option><option>Cancelled</option></select></div>
+        </div>
+        <div class="form-group" style="margin-bottom:15px"><label class="form-label">Notes</label><textarea class="form-textarea" id="txnNotes" placeholder="Additional details..."></textarea></div>
+        <button class="form-submit" onclick="saveTransaction()">💾 Save Transaction</button>
+      </div>
+    </div>
+
+    <div class="db-table reveal" id="dbTable">
+      <div class="db-row header"><div>ID</div><div>Client / Property</div><div>Value</div><div>Type</div><div>Status</div><div>Actions</div></div>
+      <div id="dbRows"><div class="db-empty">No transactions yet. Click "Add New Transaction" to begin.</div></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-brand">Serenity • Secure Transaction Platform</div>
+  <p class="footer-tagline">"From booking to handover to legacy — every step authenticated, transparent, secure."</p>
+  <div class="footer-social">
+    <a href="https://wa.me/919876543210" class="social-btn" target="_blank">💬</a>
+    <a href="https://t.me/serenityadvisors" class="social-btn" target="_blank">✈️</a>
+    <a href="tel:+919876543210" class="social-btn">📞</a>
+    <a href="mailto:advisors@serenity.legacy" class="social-btn">✉️</a>
+  </div>
+  <p style="margin-top:12px;font-size:13px;color:#f4e5b0">📞 +91 98765 43210 | ✉️ advisors@serenity.legacy</p>
+  <p style="margin-top:8px;font-size:12px;opacity:0.7">📍 C-Scheme, Jaipur, Rajasthan 302001</p>
+  <p style="margin-top:20px;font-size:11px;letter-spacing:2px;opacity:0.4;text-transform:uppercase">© 2026 Serenity PropTech Advisors • Govt Authenticated • 100% Transparent • Risk Reversed</p>
+</footer>
+
+<script>
+// ============ STATE ============
+let masterChecks = JSON.parse(localStorage.getItem('masterChecks') || '[]');
+let transactions = JSON.parse(localStorage.getItem('transactions') || '[]');
+
+// ============ MASTER CHECKLIST DATA ============
+const masterChecklistData = [
+  {section:'Pre-Booking Verification',icon:'🔍',items:[
+    {id:'m1',label:'Client KYC Complete (Aadhaar, PAN)',desc:'Identity verification as per government norms',tag:'govt'},
+    {id:'m2',label:'Budget Assessment Done',desc:'Complete financial capacity analysis',tag:'critical'},
+    {id:'m3',label:'Loan Pre-Approval Obtained',desc:'Bank pre-approval letter in hand',tag:'critical'},
+    {id:'m4',label:'Requirement Mapping Complete',desc:'Location, type, size, amenities finalized',tag:'essential'},
+    {id:'m5',label:'7-Day Foresight Plan Initiated',desc:'Complete advisory plan prepared',tag:'essential'}
+  ]},
+  {section:'Property Verification',icon:'🏛️',items:[
+    {id:'m6',label:'RERA Registration Verified',desc:'Project registered on rera.rajasthan.gov.in',tag:'govt'},
+    {id:'m7',label:'Title Search (30-Year) Clean',desc:'Independent lawyer verification',tag:'critical'},
+    {id:'m8',label:'Encumbrance Certificate Obtained',desc:'No mortgage, no lien on property',tag:'govt'},
+    {id:'m9',label:'Building Plan Approved',desc:'JDA / development authority approval',tag:'govt'},
+    {id:'m10',label:'Fire NOC Obtained',desc:'Fire department clearance',tag:'govt'},
+    {id:'m11',label:'Water & Electricity NOC',desc:'Utility connections approved',tag:'govt'},
+    {id:'m12',label:'Environment Clearance',desc:'If applicable for large projects',tag:'essential'},
+    {id:'m13',label:'Land Use Conversion (NA)',desc:'Agricultural to non-agricultural if applicable',tag:'govt'}
+  ]},
+  {section:'Financial Transactions',icon:'💰',items:[
+    {id:'m14',label:'Token Money Paid via Banking',desc:'Cheque / NEFT / RTGS — no cash above ₹20K',tag:'critical'},
+    {id:'m15',label:'Booking Receipt with GSTIN',desc:'Official receipt from builder',tag:'critical'},
+    {id:'m16',label:'Agreement to Sale Signed',desc:'All terms documented and signed',tag:'critical'},
+    {id:'m17',label:'Payment Schedule Finalized',desc:'Linked to construction milestones',tag:'important'},
+    {id:'m18',label:'Loan Sanction Letter Received',desc:'Bank approval with terms',tag:'critical'},
+    {id:'m19',label:'All Payments via Banking Channel',desc:'Complete audit trail maintained',tag:'govt'}
+  ]},
+  {section:'Legal Formalities',icon:'⚖️',items:[
+    {id:'m20',label:'Independent Lawyer Review',desc:'Client-side legal verification',tag:'critical'},
+    {id:'m21',label:'Stamp Duty Paid',desc:'As per state government rates',tag:'govt'},
+    {id:'m22',label:'Registration Fee Paid',desc:'1% of property value',tag:'govt'},
+    {id:'m23',label:'Sale Deed Registered',desc:'At sub-registrar office',tag:'govt'},
+    {id:'m24',label:'Biometric Verification Done',desc:'Aadhaar-based authentication',tag:'govt'},
+    {id:'m25',label:'Witnesses Present (2)',desc:'Independent witnesses for registration',tag:'essential'},
+    {id:'m26',label:'TDS Deducted (if applicable)',desc:'For properties above ₹50 lakh',tag:'govt'}
+  ]},
+  {section:'Handover Formalities',icon:'🏠',items:[
+    {id:'m27',label:'Final Inspection Complete',desc:'With snag list prepared',tag:'critical'},
+    {id:'m28',label:'All Snags Rectified',desc:'Builder confirmed rectification',tag:'critical'},
+    {id:'m29',label:'Occupancy Certificate Received',desc:'From local authority',tag:'govt'},
+    {id:'m30',label:'Completion Certificate Received',desc:'Construction as per plan',tag:'govt'},
+    {id:'m31',label:'All Keys Handed Over',desc:'Main, rooms, parking, society',tag:'essential'},
+    {id:'m32',label:'Original Documents Transferred',desc:'Complete document kit',tag:'critical'},
+    {id:'m33',label:'Utility Meters Reading Noted',desc:'Electricity, water, gas',tag:'essential'},
+    {id:'m34',label:'Society Membership Transferred',desc:'New member in RWA',tag:'important'},
+    {id:'m35',label:'Handover Certificate Signed',desc:'By both parties + Serenity witness',tag:'critical'}
+  ]},
+  {section:'Post-Handover Protection',icon:'🛡️',items:[
+    {id:'m36',label:'90-Day Protection Activated',desc:'Complete support window',tag:'essential'},
+    {id:'m37',label:'Defect Liability Period Started',desc:'Builder responsible for defects',tag:'important'},
+    {id:'m38',label:'Exit / Swap Option Documented',desc:'Freedom within 90 days',tag:'important'},
+    {id:'m39',label:'Warranty Tracking Initiated',desc:'All warranties documented',tag:'essential'},
+    {id:'m40',label:'Lifetime Advisory Access Granted',desc:'Serenity support forever',tag:'essential'}
+  ]},
+  {section:'Government Compliance',icon:'🏛️',items:[
+    {id:'m41',label:'Income Tax Compliance',desc:'All TDS, capital gains provisions followed',tag:'govt'},
+    {id:'m42',label:'RERA Compliance Verified',desc:'All RERA norms followed',tag:'govt'},
+    {id:'m43',label:'Benami Act Compliance',desc:'No benami transaction',tag:'govt'},
+    {id:'m44',label:'FEMA Compliance (if NRI)',desc:'For NRI transactions',tag:'govt'},
+    {id:'m45',label:'Municipal Tax Mutation',desc:'Property tax in buyer name',tag:'govt'},
+    {id:'m46',label:'Electricity Transfer Done',desc:'New connection in buyer name',tag:'govt'},
+    {id:'m47',label:'Water Connection Transfer',desc:'New meter in buyer name',tag:'govt'}
+  ]}
+];
+
+// ============ TOAST ============
+function showToast(title, message, type='info', duration=4000){
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  const icons = {success:'✅', info:'ℹ️', warning:'⚠️'};
+  toast.innerHTML = `<div class="toast-icon">${icons[type] || 'ℹ️'}</div><div class="toast-content"><div class="toast-title">${title}</div><div class="toast-message">${message}</div></div><button class="toast-close" onclick="this.parentElement.remove()">×</button>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(400px)';
+    toast.style.transition = 'all 0.4s';
+    setTimeout(() => toast.remove(), 400);
+  }, duration);
+}
+
+// ============ TAB NAVIGATION ============
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+    window.scrollTo({top: 200, behavior: 'smooth'});
+  });
+});
+
+// ============ STEPPER ============
+function showProcess(index){
+  const steps = document.querySelectorAll('.step');
+  const progress = document.getElementById('stepperProgress');
+  steps.forEach((step, i) => {
+    step.classList.remove('active');
+    if(i < index) step.classList.add('completed');
+    else if(i === index) step.classList.add('active');
+    else step.classList.remove('completed');
+  });
+  const percent = (index / (steps.length - 1)) * 90 + 5;
+  progress.style.width = percent + '%';
+}
+
+function markComplete(index){
+  const steps = document.querySelectorAll('.step');
+  if(steps[index]){
+    steps[index].classList.remove('active');
+    steps[index].classList.add('completed');
+    if(steps[index+1]) steps[index+1].classList.add('active');
+    const progress = document.getElementById('stepperProgress');
+    const percent = ((index+1) / (steps.length - 1)) * 90 + 5;
+    progress.style.width = percent + '%';
+  }
+  showToast('✓ Step Completed', 'Process advanced to next stage', 'success');
+}
+
+// ============ DOWNLOAD / VERIFY ============
+function downloadProcess(step){
+  const content = `SERENITY PROPTECH ADVISORS\n${'='.repeat(50)}\nProcess Step: ${step.toUpperCase()}\nDate: ${new Date().toLocaleString('en-IN')}\n\nThis document confirms the completion of the process step as per Serenity's secure transaction framework.\n\nFor queries: +91 98765 43210\nadvisors@serenity.legacy\n\n${'='.repeat(50)}\nGovt Authenticated • 100% Transparent • Risk Reversed`;
+  const blob = new Blob([content], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `serenity-${step}-${Date.now()}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('📥 Downloaded', 'Process document saved', 'success');
+}
+
+function verifyDoc(type){
+  const urls = {
+    rera: 'https://rera.rajasthan.gov.in',
+    title: 'https://dharohar.rajasthan.gov.in',
+    ec: 'https://igr.rajasthan.gov.in',
+    plan: 'https://jda.jaipur.gov.in',
+    fire: 'https://fire.rajasthan.gov.in',
+    utility: 'https://jvvnl.org.in',
+    env: 'https://environment.rajasthan.gov.in',
+    na: 'https://revenue.rajasthan.gov.in',
+    deed: 'https://registration.rajasthan.gov.in',
+    oc: 'https://jda.jaipur.gov.in',
+    cc: 'https://jda.jaipur.gov.in',
+    tax: 'https://propertytax.jaipur.nic.in'
+  };
+  window.open(urls[type] || '#', '_blank');
+  showToast('🔍 Verification', 'Opening official government portal', 'info');
+}
+
+function downloadDoc(docName){
+  const content = `SERENITY PROPTECH ADVISORS\n${'='.repeat(50)}\nDocument: ${docName}\nDate: ${new Date().toLocaleString('en-IN')}\n\nThis is a template for ${docName}.\nPlease obtain the original document from the respective authority.\n\nFor assistance: +91 98765 43210\n\n${'='.repeat(50)}\nGovt Authenticated • 100% Transparent • Risk Reversed`;
+  const blob = new Blob([content], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `serenity-${docName.replace(/\s/g,'-')}-${Date.now()}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('📥 Downloaded', `${docName} template saved`, 'success');
+}
+
+// ============ MASTER CHECKLIST ============
+function renderMasterChecklist(){
+  const container = document.getElementById('masterChecklist');
+  let totalItems = 0;
+  container.innerHTML = masterChecklistData.map(section => {
+    const items = section.items.map(item => {
+      totalItems++;
+      const checked = masterChecks.includes(item.id) ? 'checked' : '';
+      const tagClass = item.tag === 'critical' ? 'tag-critical' : item.tag === 'important' ? 'tag-important' : item.tag === 'essential' ? 'tag-essential' : 'tag-govt';
+      return `<div class="master-item ${checked}" data-id="${item.id}" onclick="toggleMaster(this)"><div class="check-box"></div><div class="master-content"><div class="master-label">${item.label}</div><div class="master-desc">${item.desc}</div><div class="master-tags"><span class="${tagClass}">${item.tag}</span></div></div></div>`;
+    }).join('');
+    return `<div class="master-section reveal"><div class="master-section-header"><div class="master-section-icon">${section.icon}</div><div class="master-section-title">${section.section}</div><div class="master-section-count">${section.items.length} items</div></div>${items}</div>`;
+  }).join('');
+  document.getElementById('masterTotal').textContent = totalItems;
+  updateMasterProgress();
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+}
+
+function toggleMaster(item){
+  item.classList.toggle('checked');
+  const id = item.dataset.id;
+  if(item.classList.contains('checked')){
+    if(!masterChecks.includes(id)) masterChecks.push(id);
+  } else {
+    masterChecks = masterChecks.filter(c => c !== id);
+  }
+  localStorage.setItem('masterChecks', JSON.stringify(masterChecks));
+  updateMasterProgress();
+}
+
+function updateMasterProgress(){
+  const total = masterChecklistData.reduce((sum, s) => sum + s.items.length, 0);
+  const checked = masterChecks.length;
+  const percent = Math.round((checked / total) * 100);
+  document.getElementById('masterChecked').textContent = checked;
+  document.getElementById('masterTotal').textContent = total;
+  document.getElementById('masterProgressText').textContent = percent + '%';
+  document.getElementById('masterProgressCircle').style.setProperty('--progress', percent * 3.6);
+  if(percent === 100) showToast('🎉 Complete!', 'All master checklist items verified!', 'success', 5000);
+}
+
+function downloadMaster(){
+  let content = `SERENITY PROPTECH ADVISORS\n${'='.repeat(60)}\nMASTER TRANSACTION CHECKLIST\n${'='.repeat(60)}\nGenerated: ${new Date().toLocaleString('en-IN')}\nProgress: ${masterChecks.length} / ${masterChecklistData.reduce((s,sec)=>s+sec.items.length,0)} items\n\n`;
+  masterChecklistData.forEach(section => {
+    content += `\n${'─'.repeat(60)}\n${section.icon} ${section.section.toUpperCase()}\n${'─'.repeat(60)}\n`;
+    section.items.forEach(item => {
+      const status = masterChecks.includes(item.id) ? '[✓] DONE' : '[ ] TODO';
+      content += `${status} ${item.label}\n      ${item.desc} [${item.tag.toUpperCase()}]\n\n`;
+    });
+  });
+  content += `\n${'='.repeat(60)}\nNeed assistance? Contact: +91 98765 43210\nadvisors@serenity.legacy\nGovt Authenticated • 100% Transparent • Risk Reversed\n`;
+  const blob = new Blob([content], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `serenity-master-checklist-${Date.now()}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('📥 Downloaded', 'Master checklist saved', 'success');
+}
+
+function shareMaster(){
+  const total = masterChecklistData.reduce((s,sec)=>s+sec.items.length,0);
+  const text = `📋 Serenity Master Transaction Checklist\n\nProgress: ${masterChecks.length}/${total} complete\n\nEvery necessity covered:\n• Pre-booking verification\n• Property verification\n• Financial transactions\n• Legal formalities\n• Handover formalities\n• Post-handover protection\n• Government compliance\n\nGet your FREE checklist: +91 98765 43210\n\n#PropTech #RealEstate #SecureDeals`;
+  if(navigator.share){
+    navigator.share({title:'Serenity Master Checklist', text:text});
+  } else {
+    navigator.clipboard.writeText(text).then(() => showToast('🔗 Copied', 'Share text copied to clipboard', 'success'));
+  }
+}
+
+function printMaster(){ window.print(); }
+
+function resetMaster(){
+  if(!confirm('Reset all master checklist items?')) return;
+  masterChecks = [];
+  localStorage.setItem('masterChecks', JSON.stringify(masterChecks));
+  renderMasterChecklist();
+  showToast('🔄 Reset', 'Master checklist cleared', 'info');
+}
+
+// ============ DATABASE ============
+function formatCurrency(num){
+  if(num >= 10000000) return '₹' + (num/10000000).toFixed(2) + ' Cr';
+  if(num >= 100000) return '₹' + (num/100000).toFixed(2) + ' Lakh';
+  if(num >= 1000) return '₹' + (num/1000).toFixed(1) + 'K';
+  return '₹' + Math.round(num);
+}
+
+function renderDatabase(){
+  const rows = document.getElementById('dbRows');
+  if(transactions.length === 0){
+    rows.innerHTML = '<div class="db-empty">No transactions yet. Click "Add New Transaction" to begin.</div>';
+  } else {
+    rows.innerHTML = transactions.map(t => `
+      <div class="db-row">
+        <div class="db-id">${t.id}</div>
+        <div>${t.client}<br><small style="opacity:0.7">${t.location}</small></div>
+        <div style="color:#d4af37;font-weight:600">${formatCurrency(t.value)}</div>
+        <div style="font-size:11px">${t.type}</div>
+        <div><span class="db-status" style="background:rgba(${t.status === 'Completed' ? '40,167,69' : t.status === 'Active' ? '255,193,7' : '108,117,125'},0.15);color:${t.status === 'Completed' ? '#28a745' : t.status === 'Active' ? '#ffc107' : '#6c757d'};border:1px solid currentColor">${t.status}</span></div>
+        <div>
+          <button class="doc-btn" onclick="viewTransaction('${t.id}')">👁️</button>
+          <button class="doc-btn" onclick="deleteTransaction('${t.id}')">🗑️</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('dbTotal').textContent = transactions.length;
+  document.getElementById('dbActive').textContent = transactions.filter(t => t.status === 'Active').length;
+  document.getElementById('dbCompleted').textContent = transactions.filter(t => t.status === 'Completed').length;
+  const totalValue = transactions.reduce((sum, t) => sum + (parseFloat(t.value) || 0), 0);
+  document.getElementById('dbValue').textContent = formatCurrency(totalValue);
+}
+
+function addTransaction(){
+  const form = document.getElementById('transactionForm');
+  form.style.display = form.style.display === 'none' ? 'block' : 'none';
+  document.getElementById('txnId').value = 'TXN-' + new Date().getFullYear() + '-' + String(transactions.length + 1).padStart(3, '0');
+}
+
+function saveTransaction(){
+  const id = document.getElementById('txnId').value.trim();
+  const client = document.getElementById('txnClient').value.trim();
+  const location = document.getElementById('txnLocation').value.trim();
+  const value = document.getElementById('txnValue').value;
+  const type = document.getElementById('txnType').value;
+  const status = document.getElementById('txnStatus').value;
+  const notes = document.getElementById('txnNotes').value.trim();
+  if(!id || !client || !value){
+    showToast('⚠️ Missing Info', 'Please fill ID, client name, and value', 'warning');
+    return;
+  }
+  const txn = {id, client, location, value: parseFloat(value), type, status, notes, createdAt: new Date().toISOString()};
+  transactions.unshift(txn);
+  localStorage.setItem('transactions', JSON.stringify(transactions));
+  document.getElementById('txnClient').value = '';
+  document.getElementById('txnLocation').value = '';
+  document.getElementById('txnValue').value = '';
+  document.getElementById('txnNotes').value = '';
+  document.getElementById('transactionForm').style.display = 'none';
+  renderDatabase();
+  showToast('💾 Saved', `Transaction ${id} saved to database`, 'success');
+}
+
+function viewTransaction(id){
+  const txn = transactions.find(t => t.id === id);
+  if(!txn) return;
+  alert(`Transaction Details:\n\nID: ${txn.id}\nClient: ${txn.client}\nLocation: ${txn.location}\nValue: ${formatCurrency(txn.value)}\nType: ${txn.type}\nStatus: ${txn.status}\nNotes: ${txn.notes || 'None'}\nCreated: ${new Date(txn.createdAt).toLocaleString('en-IN')}`);
+}
+
+function deleteTransaction(id){
+  if(!confirm(`Delete transaction ${id}?`)) return;
+  transactions = transactions.filter(t => t.id !== id);
+  localStorage.setItem('transactions', JSON.stringify(transactions));
+  renderDatabase();
+  showToast('🗑️ Deleted', 'Transaction removed from database', 'info');
+}
+
+function exportDatabase(){
+  if(transactions.length === 0){ showToast('⚠️ Empty', 'No transactions to export', 'warning'); return; }
+  const data = JSON.stringify(transactions, null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `serenity-transactions-${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('📥 Exported', `${transactions.length} transactions exported`, 'success');
+}
+
+function importDatabase(){
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json';
+  input.onchange = (e) => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const data = JSON.parse(event.target.result);
+        if(Array.isArray(data)){
+          transactions = [...data, ...transactions];
+          localStorage.setItem('transactions', JSON.stringify(transactions));
+          renderDatabase();
+          showToast('📤 Imported', `${data.length} transactions imported`, 'success');
+        }
+      } catch(err){ showToast('❌ Error', 'Invalid file format', 'warning'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function clearDatabase(){
+  if(!confirm('Clear ALL transactions? This cannot be undone.')) return;
+  transactions = [];
+  localStorage.setItem('transactions', JSON.stringify(transactions));
+  renderDatabase();
+  showToast('🗑️ Cleared', 'Database cleared', 'info');
+}
+
+// ============ SCROLL REVEAL ============
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ============ INIT ============
+window.addEventListener('load', () => {
+  renderMasterChecklist();
+  renderDatabase();
+  showProcess(2);
+  console.log('🏛️ Serenity Secure Transaction Platform Loaded');
+  console.log('📋 Master checklist: ' + masterChecks.length + ' items verified');
+  console.log('🗄️ Database: ' + transactions.length + ' transactions');
+  setTimeout(() => showToast('🏛️ Welcome', 'Secure Transaction Platform ready. Every step authenticated.', 'info', 5000), 1000);
+});
+</script>
+
+</body>
+</html>
